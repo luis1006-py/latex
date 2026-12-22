@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Conversor a Latex</title>
+
+		<!-- KaTeX (vista previa visual) -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+		<main class="container">
+			<header>
+				<h1>Traductor a LaTeX</h1>
+				<!--<p class="subtitle">Escribe y copia al instante.</p> -->
+			</header>
+
+			<section class="panel">
+				<label for="entrada">Tu texto</label>
+				<textarea
+					id="entrada"
+					placeholder="Ej: productorio(i=1, n) abs(x_i) + barra(z) * 2"
+				></textarea>
+				<label class="opcion-toggle">
+					<input type="checkbox" id="toggle-mult">
+					Convertir <code>*</code> en multiplicación (<code>\cdot</code>)
+				</label>
+			</section>
+
+			<section class="panel">
+				<label>Vista previa</label>
+				<div id="vista-previa">
+					<span class="placeholder">Vista previa de la ecuación...</span>
+				</div>
+			</section>
+
+			<section class="panel">
+				<label for="salida">Código LaTeX</label>
+				<textarea id="salida" readonly placeholder="Aquí aparecerá el código LaTeX..."></textarea>
+
+				<div class="acciones">
+					<button id="btn-copiar-latex" type="button">Copiar código LaTeX</button>
+					<button id="btn-copiar-docs" type="button" class="btn-secundario">Copiar para Google Docs ($$)</button>
+					<span id="aviso" class="aviso" aria-live="polite"></span>
+				</div>
+			</section>
+
+			<section class="ayuda">
+				<h2>Sintaxis rápida</h2>
+				<ul>
+					<li><strong>Griegos:</strong> <code>alfa</code>, <code>beta</code>, <code>gama</code>, <code>delta</code>, <code>Delta</code>, <code>epsilon</code>, <code>teta</code>, <code>lambda</code>, <code>mu</code>, <code>pi</code>, <code>ro</code>, <code>sigma</code>, <code>Sigma</code>, <code>fi</code>, <code>omega</code>, <code>Omega</code></li>
+					<li><strong>Símbolos y operadores:</strong> <code>infinito</code>, <code>aprox</code>, <code>por</code>, <code>+-</code> o <code>masmenos</code>, <code>!=</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>parcial</code>, <code>sen</code>, <code>cos</code>, <code>tan</code></li>
+					<li><strong>Flechas:</strong> <code>--&gt;</code>, <code>&lt;--</code>, <code>&lt;--&gt;</code>, <code>==&gt;</code>, <code>&lt;==</code>, <code>&lt;==&gt;</code></li>
+					<li><strong>Lógica y conjuntos:</strong> <code>paraTodo</code>, <code>existe</code>, <code>noExiste</code>, <code>pertenece</code>, <code>noPertenece</code>, <code>subconjunto</code>, <code>subconjuntoEq</code>, <code>union</code>, <code>interseccion</code>, <code>vacio</code></li>
+					<li><strong>Conjuntos numéricos (solos):</strong> <code>R</code>, <code>C</code>, <code>Q</code>, <code>Z</code>, <code>N</code></li>
+					<li><strong>Sumatorio, productorio y límite:</strong> <code>sumatorio(i=1, n)</code> | <code>productorio(i=1, n)</code> | <code>lim(x, 0)</code></li>
+					<li><strong>Integrales:</strong> <code>int</code> o <code>int(a, b)</code> | cerrada: <code>oint</code> o <code>oint(a, b)</code></li>
+					<li><strong>Derivadas y combinatoria:</strong> <code>deriv(y, x)</code> | <code>dparcial(f, x)</code> | <code>comb(n, k)</code></li>
+					<li><strong>Fracción, raíces y formatos:</strong> <code>frac(a+b, c)</code> | <code>raiz(x)</code> o <code>raiz(n, x)</code> | <code>vec(v)</code> | <code>gorro(i)</code> | <code>barra(x)</code> | <code>abs(x)</code></li>
+					<li><strong>Sub/superíndices anidados:</strong> <code>a_(n+1)</code>, <code>e^(x_(n+1))</code></li>
+					<li><strong>Matrices y sistemas:</strong> <code>matriz(1, 2; 3, 4)</code> | <code>detmatriz(a, b; c, d)</code> | <code>caso(x+y=1; x-y=0)</code></li>
+				</ul>
+			</section>
+		</main>
+
+		<script src="app.js"></script>
+	</body>
+</html>
