@@ -192,9 +192,9 @@ function compilarALatex(texto) {
 	res = reemplazarFuncion(res, 'oint', args => `\\oint_{${args[0] || ''}}^{${args[1] || ''}}`);
 	res = reemplazarFuncion(res, 'int', args => `\\int_{${args[0] || ''}}^{${args[1] || ''}}`);
 
-	// Integrales indefinidas (sin paréntesis)
-	res = res.replace(/\boint\b(?!\s*_)/g, '\\oint');
-	res = res.replace(/\bint\b(?!\s*_)/g, '\\int');
+	// Integrales indefinidas (sin paréntesis, ignorando si ya tienen \ delante)
+	res = res.replace(/(?<!\\)\boint\b(?!\s*_)/g, '\\oint');
+	res = res.replace(/(?<!\\)\bint\b(?!\s*_)/g, '\\int');
 
 	// 5. Matrices y casos (todo con paréntesis)
 	res = reemplazarFuncion(res, 'detmatriz', (_, contenidoCrudo) => {
